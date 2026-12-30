@@ -1,0 +1,74 @@
+{
+  "removedAbsolutePaths": true,
+  "schemaRejectedWrongOutput": true,
+  "trace": [
+    {
+      "tool": "read",
+      "targets": [
+        "run.json"
+      ]
+    },
+    {
+      "tool": "read",
+      "targets": [
+        "desk.html"
+      ]
+    },
+    {
+      "tool": "write",
+      "targets": [
+        "对袋.html",
+        "核单结果.json"
+      ]
+    }
+  ],
+  "receipt": {
+    "version": 1,
+    "inputs": [
+      {
+        "path": "run.json",
+        "sha256": "bf9a63e296e9de3bb128ee0e609e6473c8e8cf85e3408bc734f8b9eaa216425d"
+      },
+      {
+        "path": "desk.html",
+        "sha256": "c570c4aad4901c97b82671c4398a2c662555cc8eac18592613d11c2f69c95dfd"
+      }
+    ],
+    "outputs": [
+      {
+        "path": "对袋.html",
+        "sha256": "d50da66d36e98f4dc369b600555b8ee253333c1e7ba25fa214f80141c331a968"
+      },
+      {
+        "path": "核单结果.json",
+        "sha256": "e2cc90a3f22389abe30be5b606ab84168cb9df9547ad47ae05e842acebb92cbe"
+      }
+    ],
+    "executor": [
+      {
+        "path": "operations.json",
+        "sha256": "6f7641b059cc53c0f805833dada3ddc4f55507f3b30a7f6b66381f02fcd2b1a5"
+      },
+      {
+        "path": "receipt.py",
+        "sha256": "1c30eb66e6569865c3b6f26c1b3f54c9400f2764aa34e0bafaa482c8b5a3325f"
+      },
+      {
+        "path": "execute.py",
+        "sha256": "ffd65b9ce8b840cba22f6ec5445e7060f625392c781bd842036a40218d663b69"
+      },
+      {
+        "path": "tabular.py",
+        "sha256": "194a8051035e4dc38e6a8030c834614114a3bb19bf68fa918ddfd6c80d2b5dd6"
+      }
+    ],
+    "operation": "bundle",
+    "parameters": {
+      "batch": "run.json",
+      "template": "desk.html",
+      "html": "对袋.html",
+      "evidence": "核单结果.json"
+    },
+    "mutations": []
+  }
+}

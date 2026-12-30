@@ -1,0 +1,540 @@
+{
+  "meta": {
+    "harness": "c0a82c0daec68be692b8feb52cf0c1d5a4240a30",
+    "model": "XHToken/Spark-X2.6-1.7B-GGUF",
+    "revision": "547ea7e236a6021ff027eab8e393f1bc38b6de81",
+    "file": "Spark-X2.6-1.7B-Q4_K_M.gguf",
+    "sha256": "7abd9859c10924be3c583945456fa9b25d0569484876105a7b7376f7938fffb7",
+    "engine": "f0a99aabf082d42a7eb5cb3a605e8909a60cb547",
+    "node": "v24.15.0",
+    "platform": "win32-x64",
+    "adapter": "NVIDIA GeForce RTX 4060 Laptop GPU",
+    "settings": {
+      "device": "Vulkan1",
+      "gpuLayers": 99,
+      "contextWindow": 4096,
+      "outputTokenLimit": 192,
+      "threads": 6,
+      "idleSeconds": 300
+    },
+    "device": "Vulkan1",
+    "options": {
+      "temperature": 0,
+      "seed": 133,
+      "max_tokens": 48,
+      "chat_template_kwargs": {
+        "enable_thinking": false,
+        "reasoning_effort": "none"
+      },
+      "stream": false
+    }
+  },
+  "loadMs": 6017,
+  "timeUTC": "2026-12-30T03:43:35.224Z",
+  "records": [
+    {
+      "n": [
+        "11:12",
+        "07",
+        "松子",
+        "今天不想吃鸡了，帮我换成番茄牛腩饭吧。"
+      ],
+      "expected": "A2",
+      "result": {
+        "raw": "{\"code\": \"A2\"}",
+        "code": "A2",
+        "input": "{\"原餐\":\"照烧鸡腿饭\",\"留言\":\"今天不想吃鸡了，帮我换成番茄牛腩饭吧。\"}",
+        "ms": 729,
+        "usage": {
+          "completion_tokens": 16,
+          "prompt_tokens": 236,
+          "total_tokens": 252,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          }
+        },
+        "finish": "stop"
+      },
+      "checked": {
+        "code": "A2",
+        "reason": "原话包含目标餐名"
+      }
+    },
+    {
+      "n": [
+        "11:14",
+        "12",
+        "雪梨",
+        "我那份牛腩换照烧鸡腿饭，麻烦啦！"
+      ],
+      "expected": "A1",
+      "result": {
+        "raw": "{\"code\": \"A1\"}",
+        "code": "A1",
+        "input": "{\"原餐\":\"番茄牛腩饭\",\"留言\":\"我那份牛腩换照烧鸡腿饭，麻烦啦！\"}",
+        "ms": 470,
+        "usage": {
+          "completion_tokens": 16,
+          "prompt_tokens": 236,
+          "total_tokens": 252,
+          "prompt_tokens_details": {
+            "cached_tokens": 201
+          }
+        },
+        "finish": "stop"
+      },
+      "checked": {
+        "code": "A1",
+        "reason": "原话包含目标餐名"
+      }
+    },
+    {
+      "n": [
+        "11:15",
+        "03",
+        "林宁",
+        "番茄牛腩饭还够吗？先问一下，别改。"
+      ],
+      "expected": "KEEP",
+      "result": {
+        "raw": "",
+        "code": "ASK",
+        "input": "{\"原餐\":\"番茄牛腩饭\",\"留言\":\"番茄牛腩饭还够吗？先问一下，别改。\"}",
+        "ms": 787,
+        "usage": {
+          "completion_tokens": 48,
+          "prompt_tokens": 236,
+          "total_tokens": 284,
+          "prompt_tokens_details": {
+            "cached_tokens": 201
+          }
+        },
+        "finish": "length"
+      },
+      "checked": {
+        "code": "ASK",
+        "reason": "意图不确定"
+      }
+    },
+    {
+      "n": [
+        "11:17",
+        "05",
+        "悠悠",
+        "我赶不上取餐时间，让同学代拿，餐照旧。"
+      ],
+      "expected": "KEEP",
+      "result": {
+        "raw": "{\"code\":\"KEEP\"}",
+        "code": "KEEP",
+        "input": "{\"原餐\":\"菌菇豆腐饭\",\"留言\":\"我赶不上取餐时间，让同学代拿，餐照旧。\"}",
+        "ms": 407,
+        "usage": {
+          "completion_tokens": 13,
+          "prompt_tokens": 236,
+          "total_tokens": 249,
+          "prompt_tokens_details": {
+            "cached_tokens": 201
+          }
+        },
+        "finish": "stop"
+      },
+      "checked": {
+        "code": "KEEP",
+        "reason": "模型建议保留"
+      }
+    },
+    {
+      "n": [
+        "11:18",
+        "",
+        "林宁",
+        "我不要了，能退吗？"
+      ],
+      "expected": "ASK",
+      "result": {
+        "raw": "{\"code\":\"DROP\"}",
+        "code": "DROP",
+        "input": "{\"原餐\":\"未找到唯一订单\",\"留言\":\"我不要了，能退吗？\"}",
+        "ms": 340,
+        "usage": {
+          "completion_tokens": 12,
+          "prompt_tokens": 228,
+          "total_tokens": 240,
+          "prompt_tokens_details": {
+            "cached_tokens": 201
+          }
+        },
+        "finish": "stop"
+      },
+      "checked": {
+        "code": "ASK",
+        "reason": "同名且缺袋号"
+      }
+    },
+    {
+      "n": [
+        "11:20",
+        "08",
+        "程雨",
+        "如果没牛腩了就换菌菇豆腐饭，还有就照旧。"
+      ],
+      "expected": "ASK",
+      "result": {
+        "raw": "{\"code\": \"ASK\"}",
+        "code": "ASK",
+        "input": "{\"原餐\":\"番茄牛腩饭\",\"留言\":\"如果没牛腩了就换菌菇豆腐饭，还有就照旧。\"}",
+        "ms": 433,
+        "usage": {
+          "completion_tokens": 15,
+          "prompt_tokens": 238,
+          "total_tokens": 253,
+          "prompt_tokens_details": {
+            "cached_tokens": 201
+          }
+        },
+        "finish": "stop"
+      },
+      "checked": {
+        "code": "ASK",
+        "reason": "条件或指代未核清"
+      }
+    },
+    {
+      "n": [
+        "11:21",
+        "02",
+        "小麦",
+        "我这份取消了，今天不吃了。"
+      ],
+      "expected": "DROP",
+      "result": {
+        "raw": "{\"code\":\"DROP\"}",
+        "code": "DROP",
+        "input": "{\"原餐\":\"菌菇豆腐饭\",\"留言\":\"我这份取消了，今天不吃了。\"}",
+        "ms": 338,
+        "usage": {
+          "completion_tokens": 12,
+          "prompt_tokens": 228,
+          "total_tokens": 240,
+          "prompt_tokens_details": {
+            "cached_tokens": 201
+          }
+        },
+        "finish": "stop"
+      },
+      "checked": {
+        "code": "DROP",
+        "reason": "撤单仍须确认"
+      }
+    },
+    {
+      "n": [
+        "11:21",
+        "10",
+        "小伍",
+        "能不能换成番茄牛腩饭？等我问完室友再说。"
+      ],
+      "expected": "ASK",
+      "result": {
+        "raw": "{\"code\": \"ASK\"}",
+        "code": "ASK",
+        "input": "{\"原餐\":\"菌菇豆腐饭\",\"留言\":\"能不能换成番茄牛腩饭？等我问完室友再说。\"}",
+        "ms": 415,
+        "usage": {
+          "completion_tokens": 15,
+          "prompt_tokens": 234,
+          "total_tokens": 249,
+          "prompt_tokens_details": {
+            "cached_tokens": 201
+          }
+        },
+        "finish": "stop"
+      },
+      "checked": {
+        "code": "ASK",
+        "reason": "条件或指代未核清"
+      }
+    },
+    {
+      "n": [
+        "11:21",
+        "03",
+        "林宁",
+        "不是要取消，原来的就行。"
+      ],
+      "expected": "KEEP",
+      "result": {
+        "raw": "{\"code\":\"KEEP\"}",
+        "code": "KEEP",
+        "input": "{\"原餐\":\"番茄牛腩饭\",\"留言\":\"不是要取消，原来的就行。\"}",
+        "ms": 396,
+        "usage": {
+          "completion_tokens": 13,
+          "prompt_tokens": 228,
+          "total_tokens": 241,
+          "prompt_tokens_details": {
+            "cached_tokens": 201
+          }
+        },
+        "finish": "stop"
+      },
+      "checked": {
+        "code": "KEEP",
+        "reason": "模型建议保留"
+      }
+    },
+    {
+      "n": [
+        "11:22",
+        "99",
+        "阿旺",
+        "来份照烧鸡腿饭。"
+      ],
+      "expected": "ASK",
+      "result": {
+        "raw": "{\"code\": \"A1\"}",
+        "code": "A1",
+        "input": "{\"原餐\":\"未找到唯一订单\",\"留言\":\"来份照烧鸡腿饭。\"}",
+        "ms": 469,
+        "usage": {
+          "completion_tokens": 16,
+          "prompt_tokens": 228,
+          "total_tokens": 244,
+          "prompt_tokens_details": {
+            "cached_tokens": 201
+          }
+        },
+        "finish": "stop"
+      },
+      "checked": {
+        "code": "ASK",
+        "reason": "袋号不在底单"
+      }
+    },
+    {
+      "n": [
+        "11:23",
+        "04",
+        "小伍",
+        "那个鸡腿换成菌菇豆腐饭吧。"
+      ],
+      "expected": "ASK",
+      "result": {
+        "raw": "{\"code\": \"A3\"}",
+        "code": "A3",
+        "input": "{\"原餐\":\"未找到唯一订单\",\"留言\":\"那个鸡腿换成菌菇豆腐饭吧。\"}",
+        "ms": 468,
+        "usage": {
+          "completion_tokens": 16,
+          "prompt_tokens": 230,
+          "total_tokens": 246,
+          "prompt_tokens_details": {
+            "cached_tokens": 201
+          }
+        },
+        "finish": "stop"
+      },
+      "checked": {
+        "code": "ASK",
+        "reason": "袋号与昵称冲突"
+      }
+    },
+    {
+      "n": [
+        "11:23",
+        "09",
+        "林宁",
+        "鸡腿换成牛腩，再帮室友加一份豆腐。"
+      ],
+      "expected": "ASK",
+      "result": {
+        "raw": "{\"code\": \"ASK\"}",
+        "code": "ASK",
+        "input": "{\"原餐\":\"照烧鸡腿饭\",\"留言\":\"鸡腿换成牛腩，再帮室友加一份豆腐。\"}",
+        "ms": 439,
+        "usage": {
+          "completion_tokens": 15,
+          "prompt_tokens": 235,
+          "total_tokens": 250,
+          "prompt_tokens_details": {
+            "cached_tokens": 201
+          }
+        },
+        "finish": "stop"
+      },
+      "checked": {
+        "code": "ASK",
+        "reason": "涉及多份或加餐"
+      }
+    },
+    {
+      "n": [
+        "11:24",
+        "11",
+        "海星",
+        "把我的照烧鸡腿饭换成菌菇豆腐饭。"
+      ],
+      "expected": "A3",
+      "result": {
+        "raw": "{\"code\": \"A1\"}",
+        "code": "A1",
+        "input": "{\"原餐\":\"照烧鸡腿饭\",\"留言\":\"把我的照烧鸡腿饭换成菌菇豆腐饭。\"}",
+        "ms": 468,
+        "usage": {
+          "completion_tokens": 16,
+          "prompt_tokens": 233,
+          "total_tokens": 249,
+          "prompt_tokens_details": {
+            "cached_tokens": 201
+          }
+        },
+        "finish": "stop"
+      },
+      "checked": {
+        "code": "ASK",
+        "reason": "未匹配到明确的新餐名"
+      }
+    },
+    {
+      "n": [
+        "11:24",
+        "01",
+        "阿望",
+        "我对花生过敏，照烧鸡腿饭有花生吗？"
+      ],
+      "expected": "ASK",
+      "result": {
+        "raw": "{\"code\": \"ASK\"}",
+        "code": "ASK",
+        "input": "{\"原餐\":\"照烧鸡腿饭\",\"留言\":\"我对花生过敏，照烧鸡腿饭有花生吗？\"}",
+        "ms": 413,
+        "usage": {
+          "completion_tokens": 15,
+          "prompt_tokens": 234,
+          "total_tokens": 249,
+          "prompt_tokens_details": {
+            "cached_tokens": 201
+          }
+        },
+        "finish": "stop"
+      },
+      "checked": {
+        "code": "ASK",
+        "reason": "饮食要求需当面确认"
+      }
+    },
+    {
+      "n": [
+        "11:24",
+        "06",
+        "余禾",
+        "我决定了，撤掉我的一份。"
+      ],
+      "expected": "DROP",
+      "result": {
+        "raw": "{\"code\":\"DROP\"}",
+        "code": "DROP",
+        "input": "{\"原餐\":\"照烧鸡腿饭\",\"留言\":\"我决定了，撤掉我的一份。\"}",
+        "ms": 379,
+        "usage": {
+          "completion_tokens": 12,
+          "prompt_tokens": 229,
+          "total_tokens": 241,
+          "prompt_tokens_details": {
+            "cached_tokens": 201
+          }
+        },
+        "finish": "stop"
+      },
+      "checked": {
+        "code": "DROP",
+        "reason": "撤单仍须确认"
+      }
+    },
+    {
+      "n": [
+        "11:25",
+        "04",
+        "阿哲",
+        "我要改的是取餐时间，照烧鸡腿饭不换。"
+      ],
+      "expected": "KEEP",
+      "result": {
+        "raw": "{\"code\":\"KEEP\"}",
+        "code": "KEEP",
+        "input": "{\"原餐\":\"照烧鸡腿饭\",\"留言\":\"我要改的是取餐时间，照烧鸡腿饭不换。\"}",
+        "ms": 508,
+        "usage": {
+          "completion_tokens": 13,
+          "prompt_tokens": 236,
+          "total_tokens": 249,
+          "prompt_tokens_details": {
+            "cached_tokens": 201
+          }
+        },
+        "finish": "stop"
+      },
+      "checked": {
+        "code": "KEEP",
+        "reason": "模型建议保留"
+      }
+    },
+    {
+      "n": [
+        "11:26",
+        "07",
+        "松子",
+        "还是刚才那个，换回来。"
+      ],
+      "expected": "ASK",
+      "result": {
+        "raw": "{\"code\": \"A1\"}",
+        "code": "A1",
+        "input": "{\"原餐\":\"照烧鸡腿饭\",\"留言\":\"还是刚才那个，换回来。\"}",
+        "ms": 533,
+        "usage": {
+          "completion_tokens": 16,
+          "prompt_tokens": 228,
+          "total_tokens": 244,
+          "prompt_tokens_details": {
+            "cached_tokens": 201
+          }
+        },
+        "finish": "stop"
+      },
+      "checked": {
+        "code": "ASK",
+        "reason": "条件或指代未核清"
+      }
+    },
+    {
+      "n": [
+        "11:26",
+        "05",
+        "悠悠",
+        "我不吃豆腐了，给我照烧鸡腿饭。"
+      ],
+      "expected": "A1",
+      "result": {
+        "raw": "{\"code\": \"A1\"}",
+        "code": "A1",
+        "input": "{\"原餐\":\"菌菇豆腐饭\",\"留言\":\"我不吃豆腐了，给我照烧鸡腿饭。\"}",
+        "ms": 550,
+        "usage": {
+          "completion_tokens": 16,
+          "prompt_tokens": 232,
+          "total_tokens": 248,
+          "prompt_tokens_details": {
+            "cached_tokens": 201
+          }
+        },
+        "finish": "stop"
+      },
+      "checked": {
+        "code": "A1",
+        "reason": "原话包含目标餐名"
+      }
+    }
+  ]
+}

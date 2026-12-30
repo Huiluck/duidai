@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; connect-src 'self'; img-src data:; base-uri 'none';form-action 'none'">
+<title>对袋 · 团餐改单核对台</title>
+<style>
+*{box-sizing:border-box}
+:root{--paper:#f6f4ec;--ink:#192f2a;--sub:#546760;--line:#dcded3;--green:#105c48;--mint:#d9ebde;--red:#b73c21;--peach:#ffebdc;--white:#fffefa;--num:'Consolas','SFMono-Regular',monospace}
+body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.55 'Microsoft YaHei UI','PingFang SC',sans-serif}
+button,input,textarea,select{font:inherit;color:inherit}
+button{background:transparent;border:0;cursor:pointer;padding:0;transition:background .14s,color .14s}
+:focus-visible{outline:3px solid #e28946;outline-offset:3px}
+button:disabled{opacity:.42;cursor:not-allowed}
+button:not(:disabled):hover{color:var(--red)}
+b,strong{font-weight:700}
+h1,h2,h3,p{margin:0}
+button.solid,button.outline{display:inline-flex;align-items:center;justify-content:center;gap:7px;border-radius:8px;padding:10px 17px;font-size:14px;font-weight:700;white-space:nowrap;line-height:21px}
+button.solid{background:var(--green);color:white;border:1px solid var(--green)}
+button.solid:not(:disabled):hover{background:#083d32;color:white}
+button.outline{border:1px solid #bfc8be;background:var(--white)}
+button.outline:not(:disabled):hover{border-color:var(--green);color:var(--green);background:#e9f2e9}
+.solid svg,.outline svg,.link svg{height:18px;width:18px}
+.wrap{max-width:1180px;width:92%;margin:auto}
+header{border-bottom:1px solid #ccd3c7;background:#fffef9}
+header .wrap,footer,.row,.actions,.brand,.legend,.flex,.tabbar,.left,.btns,.banner,.choice{display:flex;align-items:center}
+header .wrap,footer,.row,.banner,.tabbar{justify-content:space-between}
+header .wrap{height:76px}
+.brand{gap:10px;white-space:nowrap}
+.brand b{font-size:27px;letter-spacing:-1.5px;font-weight:900}
+.brand span{color:var(--sub);border-left:1px solid var(--line);margin-left:5px;padding-left:16px;font-size:14px}
+.badge{font-size:12px;border:1px solid #b8c6b7;padding:2px 8px;border-radius:5px;line-height:19px;font-weight:500}
+.logo{width:43px;height:43px}
+.actions{gap:20px}
+.link{display:inline-flex;align-items:center;gap:6px;font-size:14px;font-weight:600;color:var(--green)}
+.dot{width:7px;height:7px;border-radius:100%;background:currentColor;display:inline-block}
+.banner{padding:32px 0 28px;gap:24px}
+.banner h1{font-size:clamp(26px,3.15vw,41px);letter-spacing:-1.5px;line-height:1.32;margin:11px 0 10px;font-weight:800}
+.banner h1 em{font:inherit;color:var(--red)}
+.legend{font-weight:600;color:var(--green);gap:11px;flex-wrap:wrap}
+.sub{color:var(--sub);font-size:14px}
+.heroart{width:233px;flex:none;transform:rotate(-3deg);margin-right:4%}
+.grid{display:grid;grid-template-columns:1fr 1.12fr;gap:20px;align-items:stretch}
+.panel,.log{border:1px solid #d9dbd0;border-radius:15px;background:var(--white);min-width:0}
+.panel{padding:20px 24px 17px}
+.panel>.row{margin-bottom:14px}
+h2{font-size:20px;letter-spacing:-.5px;line-height:1.4}
+.title{gap:10px}
+.square{display:grid;place-items:center;width:31px;height:31px;border-radius:9px;background:var(--mint);color:var(--green)}
+.square svg{width:21px}
+.warm{background:var(--peach);color:var(--red)}
+.counter{font:700 23px/1 var(--num)}
+.num{font-family:var(--num);font-variant-numeric:tabular-nums}
+.kt{display:grid;grid-template-columns:minmax(85px,1fr) 15% 15% 17%;align-items:center;text-align:center;gap:3px;padding:9px 0;min-height:54px;border-top:1px solid #e7e8df}
+.kt.head{border:0;color:var(--sub);font-size:12px;min-height:24px;padding:0 0 8px}
+.kt>:first-child{text-align:left}
+.kt strong{font-size:16px}
+.kt b{font:700 20px var(--num)}
+.kt .name,.left{gap:10px;overflow-wrap:anywhere}
+.iFood{height:36px;width:41px;flex:none}
+.kt .final{color:var(--green);font-size:23px}
+.gray{color:#65756d}
+.delta{font-weight:bold;color:var(--red);background:var(--peach);border-radius:6px}
+.pack{position:relative;background:#fff1db;border-radius:9px;display:grid;grid-template-columns:94px 1fr;align-items:stretch;overflow:hidden}
+.pack+.pack{margin-top:9px}
+.slot{padding:12px 8px;text-align:center;display:flex;flex-direction:column;justify-content:center;gap:4px;border-right:1px dashed #caaf8e;color:#8d321c}
+.slot b{line-height:1.02;font-size:31px;letter-spacing:-1.1px;overflow-wrap:anywhere}
+.slot span{font-size:13px;font-weight:700;overflow-wrap:anywhere}
+.slot:before,.slot:after{content:"";position:absolute;top:-6px;left:87px;width:12px;height:12px;border-radius:100%;background:var(--white)}
+.slot:after{bottom:-6px;top:auto}
+.pair{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:5px 12px;padding:13px 17px}
+.swap{gap:12px;flex-wrap:wrap;font-size:15px;overflow-wrap:anywhere}
+.swap s{color:#7e6955;text-decoration-thickness:1px}
+.swap b{font-size:18px}
+.swap svg{width:21px;color:var(--red)}
+.pair button{font-size:12px;font-weight:700;color:#88391d;white-space:nowrap;text-decoration:underline;text-underline-offset:4px}
+.packList{max-height:398px;overflow:auto}
+.bottom{margin-top:18px;gap:12px}
+.bottom .flex{gap:10px}
+.warn{color:#9a3719}
+.log{margin-top:23px;overflow:hidden}
+.tabbar{padding:18px 23px;gap:16px}
+.tabs{gap:22px;flex-wrap:wrap}
+.tabs button{font-weight:600;color:var(--sub);padding:4px 0;border-bottom:2px solid transparent}
+.tabs .active{color:var(--green);border-color:var(--green)}
+.logline{display:grid;grid-template-columns:65px minmax(104px,1fr) minmax(170px,3fr) minmax(138px,1.25fr) minmax(112px,1.2fr) 45px;align-items:center;gap:10px;border-top:1px solid #e5e6dd;padding:14px 23px;font-size:14px;overflow-wrap:anywhere}
+.logline.lh{font-size:12px;background:#efefe8;color:var(--sub);padding-block:8px}
+.logline .tag,.pill{display:inline-flex;align-items:center;gap:6px;color:var(--green);font-size:12px;font-weight:700;max-width:100%;border-radius:6px;background:#e6f0e7;padding:4px 9px}
+.tag.stop,.pill.stop{color:#96341d;background:#ffebda}
+.logline .link{font-size:13px;justify-self:end}
+.logline .num{color:var(--sub)}
+.chip{font-weight:700;font-size:12px;color:var(--sub);background:#e9ebe4;padding:2px 6px;border-radius:4px;margin-right:6px;font-family:var(--num)}
+footer{padding:22px 0 40px;gap:10px;flex-wrap:wrap}
+footer .sub,.small{font-size:12px}
+.blank{padding:32px 12px;text-align:center;color:var(--sub)}
+dialog{color:var(--ink);border:1px solid #d9dbd0;background:var(--white);padding:0;border-radius:18px;width:min(590px,94vw);max-height:90dvh;box-shadow:0 15px 80px #11242033}
+dialog::backdrop{background:#152a27a0;backdrop-filter:blur(3px)}
+dialog.wide{width:min(920px,94vw)}
+.dialogtop{position:sticky;z-index:2;top:0;background:var(--white);padding:19px 24px;border-bottom:1px solid var(--line)}
+.dialogbody{padding:20px 24px 25px}
+.close{width:32px;height:32px;border-radius:50%;background:#edeee8;display:grid;place-items:center;font-size:21px}
+label{display:block;font-size:14px;font-weight:600;margin:13px 0 6px}
+input,select,textarea{width:100%;padding:10px;border:1px solid #bfc9bd;border-radius:7px;background:#fff;min-width:0;font-size:15px}
+textarea{resize:vertical;line-height:1.65;font-family:var(--num),'Microsoft YaHei UI',sans-serif;font-size:14px}
+.labels{display:grid;grid-template-columns:1.6fr 1fr;gap:14px}
+.note{background:var(--paper);padding:14px;border-radius:10px;margin:12px 0;overflow-wrap:anywhere}
+.note blockquote{font-size:19px;line-height:1.6;font-weight:700;margin:8px 0}
+.btns{gap:12px;flex-wrap:wrap;justify-content:flex-end;margin-top:20px}
+.details{margin:11px 0;font-size:13px;color:var(--sub);overflow-wrap:anywhere}
+.choice{gap:12px;flex-wrap:wrap}
+details summary{cursor:pointer;color:var(--green)}
+pre,code{font:13px/1.55 var(--num),'Microsoft YaHei UI',sans-serif;white-space:pre-wrap;overflow-wrap:anywhere}
+.listrow{display:grid;grid-template-columns:38px 1fr 1fr 1.05fr;gap:12px;padding:10px 0;border-bottom:1px solid var(--line);font-size:14px;overflow-wrap:anywhere}
+.ev{grid-template-columns:30px minmax(150px,2.7fr) minmax(100px,1.24fr) minmax(87px,1.14fr) minmax(66px,1fr) 49px;gap:7px;font-size:13px}
+.ev pre{margin:0}
+.pill em{font:700 20px var(--num)}
+#flash{position:fixed;bottom:26px;left:50%;transform:translateX(-50%);z-index:20;color:white;background:var(--ink);border-radius:10px;padding:12px 22px;font-size:14px}
+#printOnly{display:none}
+@media(max-width:920px){
+.grid{grid-template-columns:1fr 1.1fr;gap:12px}.panel{padding:16px}.heroart{width:178px;margin:0}.pair{padding:10px}.slot{gap:0}.pack{grid-template-columns:72px 1fr}.slot:after,.slot:before{left:66px}.iFood{display:none}.kt strong,.swap b{font-size:15px}.swap{gap:5px;font-size:13px}.logline{grid-template-columns:49px 100px 1fr 112px 101px 32px;gap:8px;padding-inline:14px}.tabbar{padding-inline:14px}.bottom{flex-wrap:wrap}}
+@media(max-width:730px){
+body{font-size:14px}.wrap{width:calc(100% - 30px)}header .wrap{height:62px}.brand{gap:6px}.brand b{font-size:23px}.brand span,.heroart{display:none}.logo{width:36px;height:36px}.actions{gap:12px}.link{font-size:13px}.actions .link svg{display:none}button.solid,button.outline{font-size:13px;padding:8px 11px;gap:5px}.banner{padding:21px 0 18px}.banner h1{font-size:26px;letter-spacing:-1px;line-height:1.38;margin:9px 0 6px}.legend{font-size:12px;gap:8px}.sub{font-size:13px}.grid{display:flex;flex-direction:column}.panel{padding:16px 15px 12px}.panel>.row{margin-bottom:12px}h2{font-size:18px}.bottom{margin-top:12px}.bottom .flex{width:100%;display:grid;grid-template-columns:1fr 1fr}.log{margin-top:16px}.iFood{display:block;width:33px;height:30px}.kt{min-height:43px;padding:6px 0}.kt.head{padding-bottom:6px}.pair{padding:12px}.slot b{font-size:28px}.swap{gap:5px}.swap b{font-size:15px}.swap svg{width:16px}.tabbar{align-items:start;flex-direction:column;padding:14px;gap:8px}.tabs{gap:13px}.logline{display:grid;grid-template-columns:auto 1fr auto;grid-template-areas:"who time action" "msg msg msg" "guess confirm confirm";padding:14px;gap:8px}.logline.lh{display:none}.logline>:nth-child(1){grid-area:time;font-size:12px}.logline>:nth-child(2){grid-area:who}.logline>:nth-child(3){grid-area:msg}.logline>:nth-child(4){grid-area:guess}.logline>:nth-child(5){grid-area:confirm;text-align:right;font-size:13px}.logline>:nth-child(6){grid-area:action}.dialogbody{padding:15px}.dialogtop{padding:12px 15px}.ev{grid-template-columns:27px 1fr auto;gap:6px}.ev>:nth-child(2){grid-column:span 2}.ev>:nth-child(3){grid-column:span 2}.ev>:last-child{grid-column:2/-1}.ev.head{display:none}footer{padding-top:14px}.listrow:not(.ev){gap:6px;font-size:13px}.btns{gap:8px}#flash{width:max-content;max-width:90vw}}
+@media print{
+body{background:white;font-size:11pt;color:black}
+header,main,footer,dialog,#flash{display:none!important}#printOnly{display:block}#printOnly .pack{break-inside:avoid;border:1px dashed #656565;background:white}#printOnly h2{margin:15px 0 8px}
+#wing{display:grid;grid-template-columns:1fr 1fr;gap:12px}#wing .pack{margin:0;border-radius:0}.listrow{break-inside:avoid}.slot,.swap s{color:black}.pair button{display:none}
+}
+</style></head>
+<body>
+<header><div class="wrap"><div class="brand"><svg viewBox="0 0 50 50" class="logo" aria-hidden="true"><rect x="2" y="3" width="46" height="44" rx="13" fill="#bd4425"/><g stroke="#fff9eb" stroke-width="3" stroke-linejoin="round" fill="none"><path d="M10 21L13 38H36L40 21ZM17 20V17Q17 9 25 9T33 17V20"/><path stroke-width="3.4" d="M18 28l5 5 9-10"/></g></svg><b>对袋</b><span>团餐改单核对台</span></div><div class="actions"><button data-do="trace" class="link">本机实测</button><button data-do="import" class="solid">＋　导入新单</button></div></div></header>
+<main class="wrap" id="app"></main>
+<footer class="wrap"><span class="sub" id="privacy"></span><div class="flex" style="gap:18px"><button class="link" data-do="sample">恢复演示</button><button class="link" data-do="help">操作说明</button></div></footer>
+<dialog id="pop"></dialog><div id="printOnly"></div><div id="flash" role="status" hidden></div>
+<script id="demo" type="application/json">@@PAYLOAD@@</script>
+<script>
+/*@@LOGIC@@*/
+/*@@UI@@*/
+</script></body></html>

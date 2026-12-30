@@ -1,0 +1,43 @@
+{
+  "kitchen": [
+    {
+      "name": "照烧鸡腿饭",
+      "before": 6,
+      "now": 6,
+      "delta": 0
+    },
+    {
+      "name": "番茄牛腩饭",
+      "before": 3,
+      "now": 3,
+      "delta": 0
+    },
+    {
+      "name": "菌菇豆腐饭",
+      "before": 3,
+      "now": 3,
+      "delta": 0
+    }
+  ],
+  "packing": [
+    {
+      "id": "07",
+      "name": "松子",
+      "from": "照烧鸡腿饭",
+      "to": "番茄牛腩饭"
+    },
+    {
+      "id": "12",
+      "name": "雪梨",
+      "from": "番茄牛腩饭",
+      "to": "照烧鸡腿饭"
+    }
+  ],
+  "score": {
+    "n": 18,
+    "model": 12,
+    "guarded": 16,
+    "ms": 8542
+  },
+  "note": "Synthetic orders and simulated staff decisions"
+}

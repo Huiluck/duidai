@@ -1,0 +1,24 @@
+name: 团餐核对表适配
+description: 用虚构的两行接龙说明你想解决的问题
+title: "[格式适配] "
+body:
+  - type: markdown
+    attributes:
+      value: 这是公开页面。请只写虚构数据，勿提交真实订单、群聊、电话、地址、付款码或其他个人信息。提交需求不产生订单或扣费。
+  - type: textarea
+    id: format
+    attributes:
+      label: 你们怎么记餐和改餐
+      description: 写两行虚构例子即可，保留你们常用的空格和分隔符。
+      placeholder: |
+        08 小云 牛肉面
+        11点，小云说 08 改拌面
+    validations:
+      required: true
+  - type: textarea
+    id: handoff
+    attributes:
+      label: 交给谁看，要看到什么
+      placeholder: 打包员只想看哪些袋子换餐，后厨只想知道要多做什么。
+    validations:
+      required: true

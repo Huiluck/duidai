@@ -1,0 +1,14 @@
+{
+  "version":1, "script":"receipt.py",
+  "operations":{"bundle":{
+    "description":"Independently recount all reviewed bags, reconcile kitchen totals, and render the local handoff.",
+    "parameters":{"type":"object","properties":{
+      "batch":{"type":"string","const":"run.json"},
+      "template":{"type":"string","const":"desk.html"},
+      "html":{"type":"string","const":"对袋.html"},
+      "evidence":{"type":"string","const":"核单结果.json"}
+    },"additionalProperties":false,"required":["batch","template","html","evidence"]},
+    "args":[{"parameter":"batch","read":"json"},{"parameter":"template","read":"text"},{"parameter":"html","read":"inline"}],
+    "function":"bundle","kwargs":{},"reads":["batch","template"],"writes":["html","evidence"],"result_file":"evidence","summary_fields":["kitchen","packing","score"]
+  }}
+}
